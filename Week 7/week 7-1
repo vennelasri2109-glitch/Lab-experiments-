@@ -1,0 +1,23 @@
+#include<stdio.h>
+int fact(int);
+int main()
+{
+  int n,r,ncr,nf,rf,nrf;
+  printf("\nenter n and r values");
+  scanf("%d%d",&n,&r);
+  nf=fact(n);
+  rf=fact(r);
+  nrf=fact(n-r);
+  ncr=nf/(rf*nrf);
+  printf("\n NCR=%d",ncr);
+  }
+  int fact(int x)
+  {
+  int i,fact=1;
+  for(i=1;i<=x;i++)
+  {
+  fact*=i;
+  }
+  return(fact);
+  }
+  
