@@ -1,0 +1,20 @@
+#include<stdio.h>
+int main()
+{
+   int sub[5],i,s;
+   for(i=0;i<=4;i++)
+   {
+       printf("\nenter %d sub marks:",i+1);
+       scanf("%d",sub[i]);
+  }
+  printf("enter search element");
+  scanf("%d",&s);
+  for(i=0;i<=4;i++)
+  {
+  if(sub[i]==s)
+  {
+  printf("\nsearch element occured");
+  break;
+  }
+  }
+  }
