@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *ptr = malloc(sizeof(int));
+    if (ptr == NULL) {
+        return 1;
+    }
+
+    *ptr = 42;
+    printf("Before free: %d\n", *ptr);
+
+    free(ptr);          /* ptr is now a dangling pointer */
+
+    /* Undefined behaviour: reading/writing freed memory */
+    printf("After free (UB): %d\n", *ptr);
+
+    ptr = NULL;         /* Safe defensive reset */
+    return 0;
+}
