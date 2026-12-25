@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <ctype.h>
+
+void count_chars(const char *str, int *lower, int *upper, int *digits, int *others) {
+    *lower = 0;
+    *upper = 0;
+    *digits = 0;
+    *others = 0;
+
+    while (*str != '\0') {
+        unsigned char ch = (unsigned char)*str;
+
+        if (islower(ch)) {
+            (*lower)++;
+        } else if (isupper(ch)) {
+            (*upper)++;
+        } else if (isdigit(ch)) {
+            (*digits)++;
+        } else {
+            (*others)++;
+        }
+
+        str++;
+    }
+}
+
+int main(void) {
+    char text[256];
+    int lower = 0, upper = 0, digits = 0, others = 0;
+
+    printf("Enter a string: ");
+    if (fgets(text, sizeof(text), stdin) == NULL) {
+        return 1;
+    }
+
+    count_chars(text, &lower, &upper, &digits, &others);
+
+    printf("Lowercase letters: %d\n", lower);
+    printf("Uppercase letters: %d\n", upper);
+    printf("Digits:            %d\n", digits);
+    printf("Other characters:  %d\n", others);
+
+    return 0;
+}
